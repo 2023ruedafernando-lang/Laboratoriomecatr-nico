@@ -1,0 +1,98 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laboratorio Mecatrónico</title>
+<style>
+body {
+  margin: 0;
+  padding: 15px;
+  background: #101827;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+h1 { color: #38d9ad; text-align: center; }
+.panel {
+  background: #202e40;
+  padding: 18px;
+  margin: 15px 0;
+  border-radius: 12px;
+}
+button {
+  padding: 12px;
+  margin: 5px;
+  border: 0;
+  border-radius: 8px;
+  background: #38d9ad;
+  font-weight: bold;
+}
+svg {
+  width: 100%;
+  background: white;
+  border-radius: 10px;
+}
+</style>
+</head>
+<body>
+
+<h1>LABORATORIO MECATRÓNICO</h1>
+<p>Banco básico de neumática</p>
+
+<div class="panel">
+<h2>Cilindro de doble efecto</h2>
+
+<button onclick="mover(true)">EXTENDER</button>
+<button onclick="mover(false)">RETRAER</button>
+<button onclick="ciclo()">CICLO AUTOMÁTICO</button>
+
+<p id="estado">Estado: retraído</p>
+
+<svg viewBox="0 0 600 180">
+<rect x="100" y="55" width="400" height="70"
+fill="#dce5ed" stroke="#172b40" stroke-width="4"/>
+<rect x="100" y="55" width="20" height="70" fill="#172b40"/>
+<g id="piston">
+<rect x="120" y="65" width="35" height="50" fill="#1684c7"/>
+<rect x="155" y="85" width="230" height="10" fill="#d97706"/>
+</g>
+</svg>
+</div>
+
+<div class="panel">
+<h2>Componentes</h2>
+<p>• Fuente de aire comprimido</p>
+<p>• Válvula distribuidora</p>
+<p>• Cilindro de doble efecto</p>
+<p>• Conexiones neumáticas</p>
+</div>
+
+<script>
+let extendido = false;
+let intervalo;
+
+function mover(valor) {
+  clearInterval(intervalo);
+  extendido = valor;
+  document.getElementById("piston").style.transform =
+    valor ? "translateX(100px)" : "translateX(0)";
+  document.getElementById("estado").textContent =
+    valor ? "Estado: extendido" : "Estado: retraído";
+}
+
+function ciclo() {
+  clearInterval(intervalo);
+  mover(false);
+  intervalo = setInterval(() => {
+    extendido = !extendido;
+    document.getElementById("piston").style.transform =
+      extendido ? "translateX(100px)" : "translateX(0)";
+    document.getElementById("estado").textContent =
+      extendido ? "Estado: extendido" : "Estado: retraído";
+  }, 1500);
+}
+</script>
+
+</body>
+</html>
